@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Assign Task</title>
+</head>
+<body>
+<h1>Assign Task</h1>
+
+<!-- Display error if any -->
+<p th:text="${error}" style="color:red;"></p>
+
+<form th:action="@{/assign_Tasks}" th:object="${assignTaskDto}" method="post">
+
+    <label>User ID:</label>
+    <input type="number" th:field="*{userId}" required>
+    <br><br>
+
+    <label>Project ID:</label>
+    <input type="number" th:field="*{projectId}" required>
+    <br><br>
+
+    <label>Task ID:</label>
+    <input type="number" th:field="*{taskId}" required>
+    <br><br>
+
+    <!-- adminId is NOT in form -->
+
+    <button type="submit">Assign Task</button>
+</form>
+</body>
+</html>

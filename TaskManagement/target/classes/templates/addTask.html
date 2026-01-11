@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Task</title>
+</head>
+<body>
+
+<h2>Add New Task</h2>
+
+<form th:action="@{/create_task}" 
+      th:object="${newTask}" 
+      method="post">
+
+    <!-- ID -->
+    <div>
+        <label>Task ID:</label><br>
+        <input type="number" th:field="*{id}" />
+       <!--  <div th:if="${#fields.hasErrors('id')}"
+             th:errors="*{id}"></div>  -->
+    </div>
+
+    <br>
+
+    <!-- Title -->
+    <div>
+        <label>Title:</label><br>
+        <input type="text" th:field="*{title}" />
+    </div>
+
+    <br>
+
+    <!-- Description -->
+    <div>
+        <label>Description:</label><br>
+        <textarea th:field="*{description}" rows="4" cols="40"></textarea>
+    </div>
+
+    <br>
+
+    <!-- Status -->
+    <div>
+        <label>Status:</label><br>
+        <select th:field="*{status}">
+            <option value="">-- Select Status --</option>
+            <option th:value="TODO">PENDING</option>
+            <option th:value="IN_PROGRESS">IN_PROGRESS</option>
+            <option th:value="DONE">COMPLETED</option>
+        </select>
+    </div>
+
+    <br>
+
+    <!-- Priority -->
+    <div>
+        <label>Priority:</label><br>
+        <select th:field="*{priority}">
+            <option value="">-- Select Priority --</option>
+            <option th:value="LOW">LOW</option>
+            <option th:value="MEDIUM">MEDIUM</option>
+            <option th:value="HIGH">HIGH</option>
+        </select>
+    </div>
+
+    <br>
+
+    <button type="submit">Create Task</button>
+
+</form>
+
+<br>
+
+<!--<a th:href="@{/dashboard}">Back</a>  -->
+
+</body>
+</html>
